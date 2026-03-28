@@ -1,0 +1,83 @@
+body {
+    font-size: 1.25rem;
+}
+
+.avatar {
+    max-width: 100%;
+}
+
+.app-navbar {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.app-navbar .container {
+    gap: 1rem;
+}
+
+.app-navbar-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.app-navbar-collapse {
+    align-items: center;
+}
+
+.app-navbar-nav {
+    gap: 0.35rem;
+    align-items: center;
+}
+
+.app-navbar .nav-link {
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.82) !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #fff !important;
+}
+
+.app-navbar .nav-link-accent {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #fff !important;
+}
+
+.app-navbar .dropdown-menu {
+    font-size: 1rem;
+}
+
+@media (max-width: 1399.98px) {
+    .app-navbar-brand {
+        font-size: 1.15rem;
+    }
+
+    .app-navbar .nav-link {
+        font-size: 0.95rem;
+        padding: 0.4rem 0.65rem;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .app-navbar-nav {
+        align-items: stretch;
+        gap: 0.2rem;
+        padding-top: 0.75rem;
+    }
+
+    .app-navbar .nav-link {
+        border-radius: 0.8rem;
+    }
+
+    .app-navbar-brand {
+        white-space: normal;
+        max-width: 14rem;
+    }
+}

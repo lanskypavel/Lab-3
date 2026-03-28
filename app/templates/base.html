@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <title>
+      {% if title %}
+        {{ title }}
+      {% else %}
+        Лабораторная работа №3
+      {% endif %}
+    </title>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <header>
+      <nav class="navbar navbar-expand-xl navbar-dark bg-dark app-navbar">
+        <div class="container">
+          <a class="navbar-brand app-navbar-brand" href="{{ url_for('index') }}">Лабораторная работа № 3</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Переключить навигацию">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse app-navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-xl-0 app-navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('index') }}">Задание</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('posts') }}">Посты</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('about') }}">Об авторе</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('request_url_params') }}">Параметры URL</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('request_headers') }}">Заголовки запроса</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('request_cookies') }}">Cookie</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('login') }}">Параметры формы</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('phone') }}">Телефон</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('counter') }}">Счётчик</a>
+              </li>
+              {% if current_user.is_authenticated %}
+              <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('secret') }}">Секретная</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  {{ current_user.username }}
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="{{ url_for('logout') }}">Выйти</a></li>
+                </ul>
+              </li>
+              {% else %}
+              <li class="nav-item">
+                <a class="nav-link nav-link-accent" href="{{ url_for('login') }}">Войти</a>
+              </li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-grow-1">
+      {% block content %}
+      <h1>Содержимое по умолчанию</h1>
+      {% endblock %}
+    </main>
+
+    <footer class="footer mt-auto py-4 bg-dark text-light">
+      <div class="container text-center">
+        <p class="mb-0">
+          <strong>Ланский Павел Александрович</strong> | Группа: <strong>241-327</strong>
+        </p>
+        <p class="mb-0 mt-2 text-muted small">
+          © 2026 Лабораторная работа по веб-технологиям
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='main.js') }}" defer></script>
+  </body>
+</html>
